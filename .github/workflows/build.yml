@@ -23,6 +23,9 @@ jobs:
         working-directory: rafeeq_app
         run: |
           flutter create --platforms=android --org com.rafeeq --project-name rafeeq_edu .
+          sed -i -E 's/(org.jetbrains.kotlin.android" version )"[^"]+"/\1"2.1.0"/' android/settings.gradle
+          sed -i -E 's/(com.android.application" version )"[^"]+"/\1"8.7.3"/' android/settings.gradle
+          sed -i -E 's/gradle-[0-9.]+-(all|bin)\.zip/gradle-8.10.2-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
           flutter pub add speech_to_text:7.0.0
           flutter build apk --release --dart-define=AI_PROXY_URL="${{ secrets.AI_PROXY_URL }}"
       - name: Publish download link
