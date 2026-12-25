@@ -1,0 +1,31 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -oq rafeeq_app.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+      - name: Build APK
+        working-directory: rafeeq_app
+        run: |
+          flutter create --platforms=android --org com.rafeeq --project-name rafeeq_edu .
+          flutter pub get
+          flutter build apk --release --dart-define=AI_PROXY_URL="${{ secrets.AI_PROXY_URL }}"
+      - name: Publish download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" rafeeq_app/build/app/outputs/flutter-apk/app-release.apk --title "Rafeeq ${{ github.run_number }}" --latest
