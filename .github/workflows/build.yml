@@ -23,7 +23,7 @@ jobs:
         working-directory: rafeeq_app
         run: |
           flutter create --platforms=android --org com.rafeeq --project-name rafeeq_edu .
-          flutter pub get
+          flutter pub add speech_to_text:7.0.0
           flutter build apk --release --dart-define=AI_PROXY_URL="${{ secrets.AI_PROXY_URL }}"
       - name: Publish download link
         env:
